@@ -1,5 +1,16 @@
-import {View,Text,ScrollView,TouchableOpacity,Image,StyleSheet,} from "react-native";
+import {
+  View,
+  Text,
+  ScrollView,
+  TouchableOpacity,
+  Image,
+  StyleSheet,
+} from "react-native";
 import React from "react";
+import AntDesign from "@expo/vector-icons/AntDesign";
+import Ionicons from "@expo/vector-icons/Ionicons";
+import FontAwesome6 from "@expo/vector-icons/FontAwesome6";
+import FontAwesome5 from "@expo/vector-icons/FontAwesome5";
 import {
   widthPercentageToDP as wp,
   heightPercentageToDP as hp,
@@ -10,13 +21,15 @@ import { toggleFavorite } from "../redux/favoritesSlice"; // Redux action
 
 export default function RecipeDetailScreen(props) {
   const recipe = props.route.params; // recipe passed from previous screen
-
+  //console.log("recipe in detail screen ingredients", recipe);
   const dispatch = useDispatch();
   const favoriterecipes = useSelector(
-    (state) => state.favorites.favoriterecipes
+    (state) => state.favorites.favoriterecipes,
   );
+  // console.log("favoriterecipes", favoriterecipes);
+  // console.log("recipe", recipe);
   const isFavourite = favoriterecipes?.some(
-    (favrecipe) => favrecipe.idFood === recipe.idFood
+    (favrecipe) => favrecipe.recipe.idFood === recipe.recipe.idFood,
   ); // Check by idrecipe
 
   const navigation = useNavigation();
@@ -33,7 +46,11 @@ export default function RecipeDetailScreen(props) {
     >
       {/* recipe Image */}
       <View style={styles.imageContainer} testID="imageContainer">
-     
+        <Image
+          source={{ uri: recipe.recipe.recipeImage }}
+          style={styles.recipeImage}
+          resizeMode="cover"
+        />
       </View>
 
       {/* Back Button and Favorite Button */}
@@ -58,36 +75,90 @@ export default function RecipeDetailScreen(props) {
       </View>
 
       {/* recipe Description */}
-  
-        <View style={styles.contentContainer}>
-          {/* Title and Category */}
-          <View
-            style={styles.recipeDetailsContainer}
-            testID="recipeDetailsContainer"
-          >
-            <Text style={styles.recipeTitle} testID="recipeTitle">
-         
-              
-              </Text>
-            <Text style={styles.recipeCategory} testID="recipeCategory">
-              </Text>
+
+      <View style={styles.contentContainer}>
+        {/* Title and Category */}
+        <View
+          style={styles.recipeDetailsContainer}
+          testID="recipeDetailsContainer"
+        >
+          <Text style={styles.recipeTitle} testID="recipeTitle">
+            {recipe.recipe.recipeName}
+          </Text>
+          <Text style={styles.recipeCategory} testID="recipeCategory">
+            {recipe.recipe.recipeCategory}
+          </Text>
+        </View>
+        <View style={styles.miscContainer} testID="miscContainer">
+          <View style={styles.miscItem} testID="miscItem">
+            <View style={styles.miscIcon} testID="miscIcon">
+              <AntDesign name="clockcircleo" size={hp(3.5)} color="#090909" />
+            </View>
+            <Text style={styles.miscText} testID="miscText">
+              35 min
+            </Text>
           </View>
-          <View style={styles.miscContainer} testID="miscContainer">
-        
-      </View>
-
-      {/* Ingredients */}
-      <View style={styles.sectionContainer}>
-     
-      </View>
-
-      {/* Instructions */}
-      <View style={styles.sectionContainer} testID="sectionContainer">
-        
+          <View style={styles.miscItem} testID="miscItem">
+            <View style={styles.miscIcon} testID="miscIcon">
+              <Ionicons name="people-outline" size={hp(3.5)} color="#080808" />
+            </View>
+            <Text style={styles.miscText} testID="miscText">
+              4 servings
+            </Text>
+          </View>
+          <View style={styles.miscItem} testID="miscItem">
+            <View style={styles.miscIcon} testID="miscIcon">
+            <FontAwesome5 name="fire-alt" size={hp(3.5)} color="#090909" />
+            </View>
+            <Text style={styles.miscText} testID="miscText">
+              250 Cal
+            </Text>
+          </View>
+          <View style={styles.miscItem} testID="miscItem">
+            <View style={styles.miscIcon} testID="miscIcon">
+              <FontAwesome6 name="temperature-half" size={hp(3.5)} color="#090909" />
+            </View>
+            <Text style={styles.miscText} testID="miscText">
+              Medium
+            </Text>
+          </View>
         </View>
-          {/* Description */}
-         
+
+        {/* Ingredients */}
+        <View style={styles.sectionContainer}>
+          <Text style={styles.sectionTitle} testID="sectionTitle">
+            Ingredients
+          </Text>
+          <View style={styles.ingredientsList} testID="ingredientsList">
+            {recipe.recipe.ingredients &&
+              recipe.recipe.ingredients.map((ingredient, index) => (
+                <View
+                  style={styles.ingredientItem}
+                  key={index}
+                  testID="ingredientItem"
+                >
+                <View
+                  style={styles.ingredientBullet}
+                  testID="ingredientBullet"
+                />
+                <Text style={styles.ingredientText} testID="ingredientText">
+                  {ingredient.ingredientName} {ingredient.measure}
+                </Text>
+              </View>
+            ))}
+          </View>
         </View>
+
+        {/* Instructions */}
+        <View style={styles.sectionContainer} testID="sectionContainer">
+          <Text style={styles.sectionTitle} testID="sectionTitle">
+            Instructions
+          </Text>
+          <Text style={styles.instructionsText} testID="instructionsText">
+            {recipe.recipe.recipeInstructions}
+          </Text>
+        </View>
+      </View>
     </ScrollView>
   );
 }

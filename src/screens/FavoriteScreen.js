@@ -20,10 +20,6 @@ export default function FavoriteScreen() {
   // Assuming you have a similar structure for recipes in your Redux store
   const favoriteRecipes = useSelector((state) => state.favorites);
   const favoriteRecipesList = favoriteRecipes?.favoriterecipes || [];
-  console.log(favoriteRecipes.favoriterecipes);
-  console.log('favoriteRecipesList',favoriteRecipesList);
-  
-  
 
   if (favoriteRecipesList.length === 0) {
     return (
@@ -58,7 +54,7 @@ export default function FavoriteScreen() {
           My Favorite Recipes
         </Text>
       </View>
-    
+
       <TouchableOpacity
         onPress={() => navigation.goBack()}
         style={{
@@ -73,7 +69,34 @@ export default function FavoriteScreen() {
       >
         <Text style={{ color: "#fff" }}>Go back</Text>
       </TouchableOpacity>
-    
+
+      <FlatList
+        data={favoriteRecipesList}
+        keyExtractor={(item) => item.recipe.idFood.toString()}
+        contentContainerStyle={styles.listContentContainer}
+        renderItem={({ item }) => (
+          <TouchableOpacity
+            style={styles.cardContainer}
+            onPress={() =>
+              navigation.navigate("RecipeDetail", { recipe: item })
+            }
+          >
+            <Image
+              source={{ uri: item.recipe.recipeImage }}
+              style={styles.recipeImage}
+            />
+            <View>
+              <Text
+                style={styles.recipeTitle}
+                numberOfLines={1}
+                ellipsizeMode="tail"
+              >
+                {item.recipe.recipeName}
+              </Text>
+            </View>
+          </TouchableOpacity>
+        )}
+      />
     </>
   );
 }

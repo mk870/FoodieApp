@@ -13,7 +13,15 @@ export default function Recipe({ categories, foods }) {
   return (
     <View style={styles.container}>
       <View testID="recipesDisplay">
-            
+        <FlatList
+          data={foods}
+          renderItem={renderItem}
+          numColumns={2}
+          keyExtractor={(item, index) =>
+            item.idFood?.toString() || index.toString()
+          }
+          showsVerticalScrollIndicator={false}
+        />
       </View>
     </View>
   );
@@ -24,7 +32,30 @@ const ArticleCard = ({ item, index, navigation }) => {
     <View
       style={[styles.cardContainer, { paddingLeft: 20, paddingRight: 15}]} testID="articleDisplay"
     >
-   
+    <TouchableOpacity
+        onPress={() =>
+          navigation.navigate("RecipeDetail", {
+            recipe: item,
+          })
+        }
+      >
+        <Image
+          source={{ uri: item.recipeImage }}
+          style={styles.articleImage}
+          resizeMode="cover"
+        />
+
+        <Text style={styles.articleText} numberOfLines={1}>
+          {item.recipeName}
+        </Text>
+
+        <Text
+          style={styles.articleDescription}
+          numberOfLines={2}
+        >
+          {item.cookingDescription}
+        </Text>
+      </TouchableOpacity>
     </View>
   );
 };
@@ -50,7 +81,7 @@ const styles = StyleSheet.create({
   },
   articleImage: {
     width: "100%",
-   
+    height: hp(20),
     borderRadius: 35,
     backgroundColor: "rgba(0, 0, 0, 0.05)", // bg-black/5
   },
